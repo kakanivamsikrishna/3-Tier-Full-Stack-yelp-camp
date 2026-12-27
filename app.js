@@ -46,9 +46,9 @@ app.use(mongoSanitize({
 
 const secret = process.env.SECRET || 'thisshouldbeabettersecret!';
 
-const store = new MongoStore({
-    url: dbUrl,
-    touchAfter: 24 * 60 * 60 // after 1 day, update the session, else, only update session when something change
+const store = MongoStore.create({
+    mongoUrl: dbUrl,
+    touchAfter: 24 * 60 * 60
 });
 
 store.on("error", function (e) {
